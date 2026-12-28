@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends linphone-cli pu
 RUN python3 -m venv /opt/v && /opt/v/bin/pip install --no-cache-dir sherpa-onnx piper-tts==1.9.2 webrtcvad-wheels==2.0.14.post1 numpy \
  && mkdir /opt/voices && cd /opt/voices && /opt/v/bin/python -m piper.download_voices de_DE-thorsten-medium en_US-lessac-medium
 RUN mkdir /opt/parakeet && curl -fsSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2 \
-  | tar xj -C /opt/parakeet --strip-components=1 && rm -rf /opt/parakeet/test_wavs
+  | tar xj -C /opt/parakeet --strip-components=1 && rm -rf /opt/parakeet/test_wavs && chmod -R a+rX /opt/parakeet
 COPY --from=snap /snap.so /opt/snap.so
 COPY app/phone.py app/pc.py app/start.sh /app/
 RUN useradd -m phone && mkdir -m 700 /home/phone/data && chown phone:phone /home/phone/data
