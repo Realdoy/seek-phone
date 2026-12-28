@@ -1,4 +1,4 @@
-# Publishes site/ to https://realdoy.github.io/seek-phone/
+# Publishes site/ to https://seek.lu/seek-phone/
 name: pages
 on:
   push:
