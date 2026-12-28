@@ -1,11 +1,11 @@
 """Writes site/index.html (English) and site/de/index.html (German) from one template. Run: python tools/make_site.py"""
 import json, pathlib, html
 SITE = pathlib.Path(__file__).parent.parent / "site"
-URL, REPO = "https://realdoy.github.io/seek-phone/", "https://github.com/Realdoy/seek-phone"
+URL, REPO = "https://seek.lu/seek-phone/", "https://github.com/Realdoy/seek-phone"
 WISH = "https://github.com/Realdoy/seek-phone/issues/1"
 DONATE = "https://ko-fi.com/realdoy"  # address of the donate page; while it is empty, the site shows no donate button
 DISCORD = "https://discord.gg/Snkk3RZRbJ"
-SEEK = "https://realdoy.github.io/seek/"
+SEEK = "https://seek.lu/seek/"
 PLANE = '<path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/>'
 ASK = f"Set up {REPO} for me"
 CLONE = f"git clone {REPO}\ncd seek-phone\n./setup.sh"

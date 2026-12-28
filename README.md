@@ -4,9 +4,9 @@
 
 Claude calls you when it's done. You call Claude when you need something. Real calls on your phone, running on your own server, with no phone company and no per-minute price.
 
-By **[Seek](https://realdoy.github.io/seek/)**, who also make the Seek browser.
+By **[Seek](https://seek.lu/seek/)**, who also make the Seek browser.
 
-**[Website](https://realdoy.github.io/seek-phone/)** · **[Auf Deutsch](https://realdoy.github.io/seek-phone/de/)**
+**[Website](https://seek.lu/seek-phone/)** · **[Auf Deutsch](https://seek.lu/seek-phone/de/)**
 
 ## Let Claude set it up
 

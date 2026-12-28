@@ -7,7 +7,7 @@
       "name": "seek-phone",
       "source": "./plugin",
       "description": "Type /seek-phone in a chat and Claude calls you on your phone whenever something is up. Needs your own Seek Phone server.",
-      "homepage": "https://realdoy.github.io/seek-phone/"
+      "homepage": "https://seek.lu/seek-phone/"
     }
   ]
 }
