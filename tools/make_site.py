@@ -5,8 +5,8 @@ URL, REPO = "https://seek.lu/seek-phone/", "https://github.com/Realdoy/seek-phon
 WISH = "https://github.com/Realdoy/seek-phone/issues/1"
 DONATE = "https://ko-fi.com/realdoy"  # address of the donate page; while it is empty, the site shows no donate button
 DISCORD = "https://discord.gg/Snkk3RZRbJ"
-SEEK = "https://seek.lu/seek/"
-PLANE = '<path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/>'
+SEEK = "https://seek.lu/"
+MARK = '<svg viewBox="-5 -5 338 90" fill="currentColor" role="img" aria-label="Seek"><g transform="scale(.36)"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></g><g transform="translate(102 8)" fill-rule="evenodd"><path d="M54 11 44 19C37 10 16 8 16 18C16 29 55 21 55 44C55 68 15 71 0 50L11 43C19 55 41 55 41 45C41 34 2 42 2 19C2 -3 39 -7 54 11Z"/><path transform="translate(60)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path transform="translate(116)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path d="M174 1H188V35L207 16H225L202 38 226 63H208L188 42V63H174Z"/></g></svg>'  # the Seek logo
 ASK = f"Set up {REPO} for me"
 CLONE = f"git clone {REPO}\ncd seek-phone\n./setup.sh"
 
@@ -43,7 +43,8 @@ T = {
         ("Does it run on a Raspberry Pi?", "It may, but nobody has tested it yet. Intel and AMD computers work."),
         ("Is this made by Anthropic?", "No. It’s an independent project by Seek that uses Claude Code.")],
   foot="Seek Phone is made by Seek, which also makes the Seek browser. It’s an independent project. Not made by, connected to or endorsed by Anthropic or Belledonne Communications (Linphone). Claude is a trademark of Anthropic.",
-  by="by", other="Deutsch", src="Source code", lic="MIT licence"),
+  more="More from Seek.", family=[("Seek Browser", "A small, quiet browser", SEEK + "seek/"), ("WinDotra", "Make Windows yours", SEEK + "windotra/"), ("Flimmer", "Your film and series watchlist", "https://flimmer-app.duckdns.org/"), ("One Dollar", "Be a dot in the plane and keep the apps free", SEEK + "one-dollar/")],
+  other="Deutsch", src="Source code", lic="MIT licence"),
 "de": dict(
   title="Seek Phone: richtig telefonieren mit Claude, auf deinem eigenen Server",
   desc="Claude ruft dich an, wenn es fertig ist, und du kannst Claude jederzeit anrufen. Kostenlos und Open Source, läuft in Docker auf deinem eigenen Server, ohne Telefonanbieter und ohne Minutenpreis.",
@@ -76,7 +77,8 @@ T = {
         ("Läuft es auf einem Raspberry Pi?", "Vielleicht, aber das hat noch niemand getestet. Computer mit Intel oder AMD gehen."),
         ("Ist das von Anthropic?", "Nein. Es ist ein unabhängiges Projekt von Seek, das Claude Code benutzt.")],
   foot="Seek Phone ist von Seek, von dem auch der Seek-Browser kommt. Es ist ein unabhängiges Projekt. Nicht von Anthropic oder Belledonne Communications (Linphone) gemacht, nicht mit ihnen verbunden und nicht von ihnen empfohlen. Claude ist eine Marke von Anthropic.",
-  by="von", other="English", src="Quellcode", lic="MIT-Lizenz"),
+  more="Mehr von Seek.", family=[("Seek Browser", "Ein kleiner, ruhiger Browser", SEEK + "seek/de/"), ("WinDotra", "Windows, wie du es willst", SEEK + "windotra/"), ("Flimmer", "Deine Liste für Filme und Serien", "https://flimmer-app.duckdns.org/"), ("One Dollar", "Werde ein Punkt im Flieger und halte die Apps kostenlos", SEEK + "one-dollar/")],
+  other="English", src="Quellcode", lic="MIT-Lizenz"),
 }
 # where each line of the sample call starts, in seconds
 AT = {"en": [0, 7.28, 12.53, 16.54, 18.93], "de": [0, 8.02, 12.63, 16.75, 19.55]}
@@ -92,7 +94,7 @@ def page(l):
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Realdoy", "url": "https://github.com/Realdoy"}, "inLanguage": l, "sameAs": [REPO]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faqs"]]}]
     lines = "\n".join(f'<li class="{"me" if i in (1, 3) else "claude"}" data-at="{AT[l][i]}"><b>{t["y"] if i in (1, 3) else t["c"]}</b><span>{e(x)}</span></li>' for i, x in enumerate(t["lines"]))
-    give = f'<section class="give"><p>{t["givep"]}</p><a class="btn" href="{DONATE}">{t["give"]}</a></section>\n' if DONATE else ""
+    give = f'<p class="acts"><span class="say">{t["givep"]}</span><a class="btn" href="{DONATE}">{t["give"]}</a></p>\n' if DONATE else ""
     return f"""<!doctype html>
 <html lang="{l}">
 <head>
@@ -113,78 +115,76 @@ def page(l):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#eef3f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1411" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#06502a">
 <link rel="icon" href="{p}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}icon.png">
-<link rel="preload" href="{p}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<header>
-<a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true">{HANDSET}</svg>Seek Phone</a><a class="by" href="{SEEK}{"" if l == "en" else "de/"}">{t["by"]} <svg viewBox="0 0 234 221" aria-hidden="true">{PLANE}</svg>Seek</a>
-<nav><a href="{"de/" if l == "en" else "../"}" lang="{"de" if l == "en" else "en"}" hreflang="{"de" if l == "en" else "en"}">{t["other"]}</a><a href="{REPO}">GitHub</a></nav>
-</header>
+<header class="bar"><a class="seek" href="{SEEK}">{MARK}</a><a class="prod" href="./">Phone</a>
+<nav class="keep"><a href="{"de/" if l == "en" else "../"}" lang="{"de" if l == "en" else "en"}" hreflang="{"de" if l == "en" else "en"}">{t["other"]}</a></nav><nav><a href="{REPO}">GitHub</a></nav>
+<a class="btn white" href="#setup">{t["go"]}</a></header>
 <main>
-<section class="hero">
-<div>
-<h1>{t["h1"]}</h1>
-<p class="sub">{t["sub"]}</p>
-<p class="ctas"><a class="btn" href="#setup">{t["go"]}</a><a class="btn quiet" href="{REPO}">{t["code"]}</a></p>
-</div>
-<figure class="call" id="call">
-<figcaption><span>{t["card"]}</span><time id="clock">0:00</time></figcaption>
-<ol>
+<section class="pg hero" id="call" data-frame="#06502a #eafff2"><div class="in">
+<div class="open"><h1>{t["h1"]}</h1><p class="say">{t["sub"]}</p></div>
+<p class="now" id="now" aria-hidden="true"></p>
+<div class="line">
+<button type="button" id="play" data-play="{t["play"]}" data-stop="{t["stop"]}"><i><svg viewBox="0 0 24 24" aria-hidden="true">{HANDSET}</svg></i><span>{t["play"]}</span></button>
+<time id="clock">0:00</time>
+<ol aria-label="{t["card"]}">
 {lines}
 </ol>
-<button type="button" id="play" data-play="{t["play"]}" data-stop="{t["stop"]}"><i><svg viewBox="0 0 24 24" aria-hidden="true">{HANDSET}</svg></i><span>{t["play"]}</span></button>
+<p class="small">{t["cardnote"]}</p>
+</div>
 <audio id="audio" preload="none" src="{p}call-{l}.mp3"></audio>
-</figure>
-<p class="cardnote">{t["cardnote"]}</p>
+</div></section>
+
+<section class="pg cans" data-frame="#a5dcb9"><div class="in">
+<h2>{t["can"]}</h2>
+<dl class="list">{"".join(f"<div><dt><b>{a}</b></dt><dd>{b}</dd></div>" for a, b in t["cans"])}</dl>
+</div></section>
+
+<section class="pg rules" data-frame="#e4e4e1"><div class="in">
+<h2>{t["safe"]}</h2>
+<p class="say">{t["safep"]}</p></div>
+<div class="who">{"".join(f'<div class="r{i}"><h3>{t["col"][i]}</h3><ul>{"".join(f"<li>{x}</li>" for x in r)}</ul></div>' for i, r in enumerate(t["rules"]))}</div>
 </section>
 
-<section id="setup" class="setup">
+<section class="pg setup" id="setup" data-frame="#08150f #eafff2"><div class="in">
 <h2>{t["setup"]}</h2>
-<p class="lead">{t["setuplead"]}</p>
 <div class="ways">
-<div class="way main">
+<div class="way">
 <h3>{t["s1"]}</h3>
+<p>{t["setuplead"]}</p>
 <div class="code"><pre><code>{e(ASK)}</code></pre><button type="button" class="copy" data-done="{t["copied"]}">{t["copy"]}</button></div>
 <p>{t["s1p"]}</p>
 <p class="small">{t["s1n"]}</p>
 </div>
 <div class="way">
 <h3>{t["s2"]}</h3>
-<div class="code"><pre><code>{e(CLONE)}</code></pre><button type="button" class="copy" data-done="{t["copied"]}">{t["copy"]}</button></div>
 <p>{t["s2p"]}</p>
+<div class="code"><pre><code>{e(CLONE)}</code></pre><button type="button" class="copy" data-done="{t["copied"]}">{t["copy"]}</button></div>
 </div>
 </div>
-<h3 class="needh">{t["need"]}</h3>
-<dl class="needs">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in t["needs"])}</dl>
-<p class="wish">{t["wish"]} <a href="{WISH}">{t["wishgo"]}</a>.</p>
-</section>
+<div class="need"><h3>{t["need"]}</h3>
+<dl>{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in t["needs"])}</dl>
+<p>{t["wish"]} <a href="{WISH}">{t["wishgo"]}</a>.</p></div>
+</div></section>
 
-<section>
-<h2>{t["can"]}</h2>
-<dl class="cans">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in t["cans"])}</dl>
-</section>
-
-<section>
-<h2>{t["safe"]}</h2>
-<div class="rules">{"".join(f'<div class="r{i}"><h3>{t["col"][i]}</h3><ul>{"".join(f"<li>{x}</li>" for x in r)}</ul></div>' for i, r in enumerate(t["rules"]))}</div>
-<p class="lead">{t["safep"]}</p>
-</section>
-
-<section class="faq">
+<section class="pg low faq" data-frame="#e4e4e1"><div class="in">
 <h2>{t["faq"]}</h2>
-{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faqs"])}
-</section>
-{give}</main>
-<footer>
-<p>{t["foot"]}</p>
-<p><a href="{DISCORD}">Discord</a><a href="{REPO}">{t["src"]}</a><a href="{REPO}/blob/main/LICENSE">{t["lic"]}</a></p>
-</footer>
+<div>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faqs"])}</div>
+{give}</div></section>
+
+<section class="pg low" id="more-seek" data-frame="#e4e4e1"><div class="in">
+<h2>{t["more"]}</h2>
+<div class="list">{"".join(f'<a href="{u}"><b>{a}</b><span>{b}</span></a>' for a, b, u in t["family"])}</div>
+<footer class="foot"><p>{t["foot"]}</p>
+<nav><a href="{DISCORD}">Discord</a><a href="{REPO}">{t["src"]}</a><a href="{REPO}/blob/main/LICENSE">{t["lic"]}</a></nav></footer>
+</div></section>
+</main>
 <script src="{p}site.js" defer></script>
 </body>
 </html>

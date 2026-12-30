@@ -18,85 +18,83 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#eef3f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1411" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#06502a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Seek Phone", "description": "Claude calls you when it's done, and you can call Claude any time. Free and open source, runs in Docker on your own server, with no phone company and no price per minute.", "applicationCategory": "CommunicationApplication", "operatingSystem": "Linux (Docker)", "url": "https://seek.lu/seek-phone/", "image": "https://seek.lu/seek-phone/og.jpg", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Realdoy", "url": "https://github.com/Realdoy"}, "inLanguage": "en", "sameAs": ["https://github.com/Realdoy/seek-phone"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "The software and the calls are. You need a paid Claude plan and a computer that stays on."}}, {"@type": "Question", "name": "Does it get a real phone number?", "acceptedAnswer": {"@type": "Answer", "text": "No. Calls go over the internet through the Linphone app, and ring like a normal call. That’s why there is no phone company and no bill."}}, {"@type": "Question", "name": "Does it work without my own server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Something has to stay awake to pick up. An old PC with Linux is enough."}}, {"@type": "Question", "name": "Does it run on a Raspberry Pi?", "acceptedAnswer": {"@type": "Answer", "text": "It may, but nobody has tested it yet. Intel and AMD computers work."}}, {"@type": "Question", "name": "Is this made by Anthropic?", "acceptedAnswer": {"@type": "Answer", "text": "No. It’s an independent project by Seek that uses Claude Code."}}]}]</script>
 </head>
 <body>
-<header>
-<a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.3 0 .7-.2 1z"/></svg>Seek Phone</a><a class="by" href="https://seek.lu/seek/">by <svg viewBox="0 0 234 221" aria-hidden="true"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></svg>Seek</a>
-<nav><a href="de/" lang="de" hreflang="de">Deutsch</a><a href="https://github.com/Realdoy/seek-phone">GitHub</a></nav>
-</header>
+<header class="bar"><a class="seek" href="https://seek.lu/"><svg viewBox="-5 -5 338 90" fill="currentColor" role="img" aria-label="Seek"><g transform="scale(.36)"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></g><g transform="translate(102 8)" fill-rule="evenodd"><path d="M54 11 44 19C37 10 16 8 16 18C16 29 55 21 55 44C55 68 15 71 0 50L11 43C19 55 41 55 41 45C41 34 2 42 2 19C2 -3 39 -7 54 11Z"/><path transform="translate(60)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path transform="translate(116)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path d="M174 1H188V35L207 16H225L202 38 226 63H208L188 42V63H174Z"/></g></svg></a><a class="prod" href="./">Phone</a>
+<nav class="keep"><a href="de/" lang="de" hreflang="de">Deutsch</a></nav><nav><a href="https://github.com/Realdoy/seek-phone">GitHub</a></nav>
+<a class="btn white" href="#setup">Set it up</a></header>
 <main>
-<section class="hero">
-<div>
-<h1>Claude calls you when it’s done.</h1>
-<p class="sub">And you can call Claude, any time. Real calls on your phone, run by your own little server. No phone company, no price per minute.</p>
-<p class="ctas"><a class="btn" href="#setup">Set it up</a><a class="btn quiet" href="https://github.com/Realdoy/seek-phone">View on GitHub</a></p>
-</div>
-<figure class="call" id="call">
-<figcaption><span>Example call</span><time id="clock">0:00</time></figcaption>
-<ol>
+<section class="pg hero" id="call" data-frame="#06502a #eafff2"><div class="in">
+<div class="open"><h1>Claude calls you when it’s done.</h1><p class="say">And you can call Claude, any time. Real calls on your phone, run by your own little server. No phone company, no price per minute.</p></div>
+<p class="now" id="now" aria-hidden="true"></p>
+<div class="line">
+<button type="button" id="play" data-play="Play the call" data-stop="Stop"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.3 0 .7-.2 1z"/></svg></i><span>Play the call</span></button>
+<time id="clock">0:00</time>
+<ol aria-label="Example call">
 <li class="claude" data-at="0"><b>Claude</b><span>Hi, this is Claude. Your build is finished, and all 42 tests pass. Should I publish it today, or tomorrow?</span></li>
 <li class="me" data-at="7.28"><b>You</b><span>Tomorrow morning, please. And turn off the lights in the office.</span></li>
 <li class="claude" data-at="12.53"><b>Claude</b><span>Sure, tomorrow morning. And the office lights are off.</span></li>
 <li class="me" data-at="16.54"><b>You</b><span>Perfect. Thanks, bye!</span></li>
 <li class="claude" data-at="18.93"><b>Claude</b><span>Talk to you later. Bye!</span></li>
 </ol>
-<button type="button" id="play" data-play="Play the call" data-stop="Stop"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.3 0 .7-.2 1z"/></svg></i><span>Play the call</span></button>
+<p class="small">Claude speaks with Seek Phone’s own voice. The other voice is computer-made too.</p>
+</div>
 <audio id="audio" preload="none" src="call-en.mp3"></audio>
-</figure>
-<p class="cardnote">Claude speaks with Seek Phone’s own voice. The other voice is computer-made too.</p>
+</div></section>
+
+<section class="pg cans" data-frame="#a5dcb9"><div class="in">
+<h2>What you can do on a call</h2>
+<dl class="list"><div><dt><b>Get the news</b></dt><dd>A long task is finished, or Claude is stuck on a question. It rings, tells you, and takes your answer back to work. Type /seek-phone in a chat and that chat always calls.</dd></div><div><dt><b>Just talk</b></dt><dd>English or German, and it follows when you switch. Talk over it and it stops. Cough and it carries on.</dd></div><div><dt><b>Show it something</b></dt><dd>Turn on your camera in the call and ask what you’re looking at.</dd></div><div><dt><b>Ask for a call later</b></dt><dd>“Call me back in ten minutes.” It does. It can also send you links and remember things for next time.</dd></div><div><dt><b>Run your home</b></dt><dd>Lights, blinds and music through Home Assistant. It asks first before locks, alarms or heating.</dd></div><div><dt><b>Use your Windows PC</b></dt><dd>Open apps, find a document, look something up in Gmail, or have a whole task done while you’re out. It can ring by itself when a Claude chat there needs you.</dd></div></dl>
+</div></section>
+
+<section class="pg rules" data-frame="#e4e4e1"><div class="in">
+<h2>Who decides what</h2>
+<p class="say">Only your own Linphone address gets through; everyone else is hung up on. Speech is turned into text on your server, and only the text goes to Claude, plus a picture if your camera is on. Claude can still make mistakes, so connect only what you’re comfortable with.</p></div>
+<div class="who"><div class="r0"><h3>Claude just does it</h3><ul><li>Lights and music</li><li>Opening apps and files</li><li>Finding and reading documents</li><li>Reading emails</li><li>Telling you what your Claude chats are doing</li></ul></div><div class="r1"><h3>Claude asks first</h3><ul><li>Deleting or changing files</li><li>Installing something</li><li>Sending something from your PC</li><li>Locks, alarms, heating</li></ul></div><div class="r2"><h3>Never by phone</h3><ul><li>Passwords</li><li>Payments</li><li>Security settings</li></ul></div></div>
 </section>
 
-<section id="setup" class="setup">
+<section class="pg setup" id="setup" data-frame="#08150f #eafff2"><div class="in">
 <h2>Set it up</h2>
-<p class="lead">The easy way: give Claude the link. It reads the guide and does the work.</p>
 <div class="ways">
-<div class="way main">
+<div class="way">
 <h3>Paste this into Claude Code</h3>
+<p>The easy way: give Claude the link. It reads the guide and does the work.</p>
 <div class="code"><pre><code>Set up https://github.com/Realdoy/seek-phone for me</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div>
 <p>Claude checks your server, installs everything and tests it. You make two free Linphone accounts and type your passwords yourself.</p>
 <p class="small">In the normal Claude chat it works too. There Claude can’t reach your server, so it tells you what to type, step by step.</p>
 </div>
 <div class="way">
 <h3>Or type it yourself, on your server</h3>
+<p>It asks a few questions, builds everything and tells you when the phone is online.</p>
 <div class="code"><pre><code>git clone https://github.com/Realdoy/seek-phone
 cd seek-phone
 ./setup.sh</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div>
-<p>It asks a few questions, builds everything and tells you when the phone is online.</p>
 </div>
 </div>
-<h3 class="needh">What you need</h3>
-<dl class="needs"><div><dt>Your own server</dt><dd>Any computer with Linux and Docker that stays on: a mini PC, an old PC, a virtual machine. Intel or AMD, about 3 GB of free memory, no graphics card.</dd></div><div><dt>A paid Claude plan</dt><dd>Calls run through Claude Code with your own plan and count towards its limits.</dd></div><div><dt>The free Linphone app</dt><dd>On your iPhone or Android phone, with two free accounts: one for you, one for Claude.</dd></div></dl>
-<p class="wish">No server of your own? <a href="https://github.com/Realdoy/seek-phone/issues/1">Tell me if you’d want it without one</a>.</p>
-</section>
+<div class="need"><h3>What you need</h3>
+<dl><div><dt>Your own server</dt><dd>Any computer with Linux and Docker that stays on: a mini PC, an old PC, a virtual machine. Intel or AMD, about 3 GB of free memory, no graphics card.</dd></div><div><dt>A paid Claude plan</dt><dd>Calls run through Claude Code with your own plan and count towards its limits.</dd></div><div><dt>The free Linphone app</dt><dd>On your iPhone or Android phone, with two free accounts: one for you, one for Claude.</dd></div></dl>
+<p>No server of your own? <a href="https://github.com/Realdoy/seek-phone/issues/1">Tell me if you’d want it without one</a>.</p></div>
+</div></section>
 
-<section>
-<h2>What you can do on a call</h2>
-<dl class="cans"><div><dt>Get the news</dt><dd>A long task is finished, or Claude is stuck on a question. It rings, tells you, and takes your answer back to work. Type /seek-phone in a chat and that chat always calls.</dd></div><div><dt>Just talk</dt><dd>English or German, and it follows when you switch. Talk over it and it stops. Cough and it carries on.</dd></div><div><dt>Show it something</dt><dd>Turn on your camera in the call and ask what you’re looking at.</dd></div><div><dt>Ask for a call later</dt><dd>“Call me back in ten minutes.” It does. It can also send you links and remember things for next time.</dd></div><div><dt>Run your home</dt><dd>Lights, blinds and music through Home Assistant. It asks first before locks, alarms or heating.</dd></div><div><dt>Use your Windows PC</dt><dd>Open apps, find a document, look something up in Gmail, or have a whole task done while you’re out. It can ring by itself when a Claude chat there needs you.</dd></div></dl>
-</section>
-
-<section>
-<h2>Who decides what</h2>
-<div class="rules"><div class="r0"><h3>Claude just does it</h3><ul><li>Lights and music</li><li>Opening apps and files</li><li>Finding and reading documents</li><li>Reading emails</li><li>Telling you what your Claude chats are doing</li></ul></div><div class="r1"><h3>Claude asks first</h3><ul><li>Deleting or changing files</li><li>Installing something</li><li>Sending something from your PC</li><li>Locks, alarms, heating</li></ul></div><div class="r2"><h3>Never by phone</h3><ul><li>Passwords</li><li>Payments</li><li>Security settings</li></ul></div></div>
-<p class="lead">Only your own Linphone address gets through; everyone else is hung up on. Speech is turned into text on your server, and only the text goes to Claude, plus a picture if your camera is on. Claude can still make mistakes, so connect only what you’re comfortable with.</p>
-</section>
-
-<section class="faq">
+<section class="pg low faq" data-frame="#e4e4e1"><div class="in">
 <h2>Questions</h2>
-<details><summary>Is it really free?</summary><p>The software and the calls are. You need a paid Claude plan and a computer that stays on.</p></details><details><summary>Does it get a real phone number?</summary><p>No. Calls go over the internet through the Linphone app, and ring like a normal call. That’s why there is no phone company and no bill.</p></details><details><summary>Does it work without my own server?</summary><p>No. Something has to stay awake to pick up. An old PC with Linux is enough.</p></details><details><summary>Does it run on a Raspberry Pi?</summary><p>It may, but nobody has tested it yet. Intel and AMD computers work.</p></details><details><summary>Is this made by Anthropic?</summary><p>No. It’s an independent project by Seek that uses Claude Code.</p></details>
-</section>
-<section class="give"><p>Seek Phone is free. If it helps you, you can support it.</p><a class="btn" href="https://ko-fi.com/realdoy">Donate</a></section>
+<div><details><summary>Is it really free?</summary><p>The software and the calls are. You need a paid Claude plan and a computer that stays on.</p></details><details><summary>Does it get a real phone number?</summary><p>No. Calls go over the internet through the Linphone app, and ring like a normal call. That’s why there is no phone company and no bill.</p></details><details><summary>Does it work without my own server?</summary><p>No. Something has to stay awake to pick up. An old PC with Linux is enough.</p></details><details><summary>Does it run on a Raspberry Pi?</summary><p>It may, but nobody has tested it yet. Intel and AMD computers work.</p></details><details><summary>Is this made by Anthropic?</summary><p>No. It’s an independent project by Seek that uses Claude Code.</p></details></div>
+<p class="acts"><span class="say">Seek Phone is free. If it helps you, you can support it.</span><a class="btn" href="https://ko-fi.com/realdoy">Donate</a></p>
+</div></section>
+
+<section class="pg low" id="more-seek" data-frame="#e4e4e1"><div class="in">
+<h2>More from Seek.</h2>
+<div class="list"><a href="https://seek.lu/seek/"><b>Seek Browser</b><span>A small, quiet browser</span></a><a href="https://seek.lu/windotra/"><b>WinDotra</b><span>Make Windows yours</span></a><a href="https://flimmer-app.duckdns.org/"><b>Flimmer</b><span>Your film and series watchlist</span></a><a href="https://seek.lu/one-dollar/"><b>One Dollar</b><span>Be a dot in the plane and keep the apps free</span></a></div>
+<footer class="foot"><p>Seek Phone is made by Seek, which also makes the Seek browser. It’s an independent project. Not made by, connected to or endorsed by Anthropic or Belledonne Communications (Linphone). Claude is a trademark of Anthropic.</p>
+<nav><a href="https://discord.gg/Snkk3RZRbJ">Discord</a><a href="https://github.com/Realdoy/seek-phone">Source code</a><a href="https://github.com/Realdoy/seek-phone/blob/main/LICENSE">MIT licence</a></nav></footer>
+</div></section>
 </main>
-<footer>
-<p>Seek Phone is made by Seek, which also makes the Seek browser. It’s an independent project. Not made by, connected to or endorsed by Anthropic or Belledonne Communications (Linphone). Claude is a trademark of Anthropic.</p>
-<p><a href="https://discord.gg/Snkk3RZRbJ">Discord</a><a href="https://github.com/Realdoy/seek-phone">Source code</a><a href="https://github.com/Realdoy/seek-phone/blob/main/LICENSE">MIT licence</a></p>
-</footer>
 <script src="site.js" defer></script>
 </body>
 </html>
