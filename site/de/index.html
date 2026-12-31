@@ -18,11 +18,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06502a">
+<meta name="theme-color" content="#1a2fa3">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Seek Phone", "description": "Claude ruft dich an, wenn es fertig ist, und du kannst Claude jederzeit anrufen. Kostenlos und Open Source, läuft in Docker auf deinem eigenen Server, ohne Telefonanbieter und ohne Minutenpreis.", "applicationCategory": "CommunicationApplication", "operatingSystem": "Linux (Docker)", "url": "https://seek.lu/seek-phone/de/", "image": "https://seek.lu/seek-phone/og.jpg", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Realdoy", "url": "https://github.com/Realdoy"}, "inLanguage": "de", "sameAs": ["https://github.com/Realdoy/seek-phone"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist das wirklich kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Die Software und die Anrufe ja. Du brauchst ein bezahltes Claude-Abo und einen Computer, der anbleibt."}}, {"@type": "Question", "name": "Bekommt Claude eine echte Telefonnummer?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Anrufe laufen über das Internet und die Linphone-App und klingeln wie ein normaler Anruf. Darum gibt es keinen Anbieter und keine Rechnung."}}, {"@type": "Question", "name": "Geht das ohne eigenen Server?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Etwas muss wach bleiben, um abzuheben. Ein alter PC mit Linux reicht."}}, {"@type": "Question", "name": "Läuft es auf einem Raspberry Pi?", "acceptedAnswer": {"@type": "Answer", "text": "Vielleicht, aber das hat noch niemand getestet. Computer mit Intel oder AMD gehen."}}, {"@type": "Question", "name": "Ist das von Anthropic?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Es ist ein unabhängiges Projekt von Seek, das Claude Code benutzt."}}]}]</script>
 </head>
 <body>
@@ -30,7 +30,7 @@
 <nav class="keep"><a href="../" lang="en" hreflang="en">English</a></nav><nav><a href="https://github.com/Realdoy/seek-phone">GitHub</a></nav>
 <a class="btn white" href="#setup">Einrichten</a></header>
 <main>
-<section class="pg hero" id="call" data-frame="#06502a #eafff2"><div class="in">
+<section class="pg hero" id="call" data-frame="#1a2fa3 #eef1ff"><div class="in">
 <div class="open"><h1>Claude ruft dich an, wenn es fertig ist.</h1><p class="say">Und du kannst Claude anrufen, jederzeit. Echte Anrufe auf deinem Handy, über deinen eigenen kleinen Server. Kein Telefonanbieter, kein Minutenpreis.</p></div>
 <p class="now" id="now" aria-hidden="true"></p>
 <div class="line">
@@ -48,7 +48,7 @@
 <audio id="audio" preload="none" src="../call-de.mp3"></audio>
 </div></section>
 
-<section class="pg cans" data-frame="#a5dcb9"><div class="in">
+<section class="pg cans" data-frame="#e9a52c #2b1705"><div class="in">
 <h2>Was du am Telefon machen kannst</h2>
 <dl class="list"><div><dt><b>Neuigkeiten hören</b></dt><dd>Eine lange Aufgabe ist fertig, oder Claude hat eine Frage. Es klingelt, Claude erzählt und arbeitet mit deiner Antwort weiter. Tippst du /seek-phone in einen Chat, ruft dieser Chat immer an.</dd></div><div><dt><b>Einfach reden</b></dt><dd>Deutsch oder Englisch, auch mittendrin gewechselt. Redest du dazwischen, hört Claude auf. Hustest du, redet es weiter.</dd></div><div><dt><b>Etwas zeigen</b></dt><dd>Mach im Anruf die Kamera an und frag, was da zu sehen ist.</dd></div><div><dt><b>Später anrufen lassen</b></dt><dd>„Ruf mich in zehn Minuten zurück.“ Macht es. Es schickt dir auch Links und merkt sich Dinge fürs nächste Mal.</dd></div><div><dt><b>Dein Zuhause steuern</b></dt><dd>Licht, Rollläden und Musik über Home Assistant. Vor Schlössern, Alarm und Heizung fragt es erst.</dd></div><div><dt><b>Deinen Windows-PC nutzen</b></dt><dd>Apps öffnen, ein Dokument finden, in Gmail nachsehen oder eine ganze Aufgabe erledigen lassen, während du unterwegs bist. Es kann von selbst anrufen, wenn ein Claude-Chat dort dich braucht.</dd></div></dl>
 </div></section>
@@ -59,7 +59,7 @@
 <div class="who"><div class="r0"><h3>Macht Claude einfach</h3><ul><li>Licht und Musik</li><li>Apps und Dateien öffnen</li><li>Dokumente finden und lesen</li><li>E-Mails lesen</li><li>Sagen, was deine Claude-Chats machen</li></ul></div><div class="r1"><h3>Da fragt Claude erst</h3><ul><li>Dateien löschen oder ändern</li><li>Etwas installieren</li><li>Etwas vom PC verschicken</li><li>Schlösser, Alarm, Heizung</li></ul></div><div class="r2"><h3>Nie am Telefon</h3><ul><li>Passwörter</li><li>Bezahlen</li><li>Sicherheitseinstellungen</li></ul></div></div>
 </section>
 
-<section class="pg setup" id="setup" data-frame="#08150f #eafff2"><div class="in">
+<section class="pg setup" id="setup" data-frame="#151e2b #f2e6c9"><div class="in">
 <h2>Einrichten</h2>
 <div class="ways">
 <div class="way">
