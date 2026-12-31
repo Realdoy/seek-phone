@@ -115,11 +115,11 @@ def page(l):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06502a">
+<meta name="theme-color" content="#1a2fa3">
 <link rel="icon" href="{p}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}icon.png">
 <link rel="preload" href="{p}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{p}style.css">
+<link rel="stylesheet" href="{p}style.css?v=2">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -127,7 +127,7 @@ def page(l):
 <nav class="keep"><a href="{"de/" if l == "en" else "../"}" lang="{"de" if l == "en" else "en"}" hreflang="{"de" if l == "en" else "en"}">{t["other"]}</a></nav><nav><a href="{REPO}">GitHub</a></nav>
 <a class="btn white" href="#setup">{t["go"]}</a></header>
 <main>
-<section class="pg hero" id="call" data-frame="#06502a #eafff2"><div class="in">
+<section class="pg hero" id="call" data-frame="#1a2fa3 #eef1ff"><div class="in">
 <div class="open"><h1>{t["h1"]}</h1><p class="say">{t["sub"]}</p></div>
 <p class="now" id="now" aria-hidden="true"></p>
 <div class="line">
@@ -141,7 +141,7 @@ def page(l):
 <audio id="audio" preload="none" src="{p}call-{l}.mp3"></audio>
 </div></section>
 
-<section class="pg cans" data-frame="#a5dcb9"><div class="in">
+<section class="pg cans" data-frame="#e9a52c #2b1705"><div class="in">
 <h2>{t["can"]}</h2>
 <dl class="list">{"".join(f"<div><dt><b>{a}</b></dt><dd>{b}</dd></div>" for a, b in t["cans"])}</dl>
 </div></section>
@@ -152,7 +152,7 @@ def page(l):
 <div class="who">{"".join(f'<div class="r{i}"><h3>{t["col"][i]}</h3><ul>{"".join(f"<li>{x}</li>" for x in r)}</ul></div>' for i, r in enumerate(t["rules"]))}</div>
 </section>
 
-<section class="pg setup" id="setup" data-frame="#08150f #eafff2"><div class="in">
+<section class="pg setup" id="setup" data-frame="#151e2b #f2e6c9"><div class="in">
 <h2>{t["setup"]}</h2>
 <div class="ways">
 <div class="way">
